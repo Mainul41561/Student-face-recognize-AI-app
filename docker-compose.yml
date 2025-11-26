@@ -1,0 +1,17 @@
+version: "3.9"
+
+services:
+  student-face-app:
+    build: .
+    container_name: student-face-app
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./students.db:/app/students.db
+      - ./media:/app/media
+    devices:
+      - "/dev/video0:/dev/video0"   # Webcam device (Linux only)
+    environment:
+      FLASK_APP: app.py
+      FLASK_RUN_HOST: 0.0.0.0
+      FLASK_RUN_PORT: 8000
